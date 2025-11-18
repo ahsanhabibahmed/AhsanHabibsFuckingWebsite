@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahsan Habib</title>
+    <link rel="shortcut icon" href="https://img.freepik.com/premium-vector/aa-monogram-logo-with-modern-design-that-combines-minimalist-aesthetics_715029-1427.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="ah.css">
+
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" title="Adult Humor Zone">
+        <span style="font-size:20px"><img src="image (1).png" alt=""></span>
+      </div>
+      <div>
+        <h1>Ahsan Habib fucking Website</h1>
+        <p class="lead">Fast, sarcastic, chaotic jokes — share them, laugh hard, lighten your damn day. By Ahsan habib</p>
+      </div>
+    </header>
+
+    <main class="grid" style="margin-top:18px">
+      <section>
+        <div class="card">
+          <h2 style="margin-top:0">Quick Adult FUcking Joke Generator by Ahsan habib</h2>
+          <div id="joke" class="joke-box">Click a button to generate a joke — buckle up, you glorious mess.</div>
+
+          <div class="controls">
+            <button id="newJoke">New Joke</button>
+            <button class="alt" id="copyJoke">Copy</button>
+            <button class="alt" id="shareJoke">Share (URL)</button>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">
+            Category:
+            <span class="chip">Dark Humor</span>
+            <span class="chip">Adult Jokes</span>
+            <span class="chip">Sarcasm</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin-top:0">What You Get Here</h3>
+          <ul style="margin:8px 0 0; padding-left:18px; color:var(--muted)">
+            <li>Sarcastic one-liners</li>
+            <li>Short chaotic fucking meme texts</li>
+            <li>Everyday stupid FUcking life jokes</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="card">
+          <h3>Customize Your Chaos</h3>
+          <div style="margin-top:10px;color:var(--muted);font-size:14px">
+            Add your own jokes, save favorites, or share your personalized joke page.
+          </div>
+
+          <div style="margin-top:12px" class="list">
+            <div class="chip">Add your joke (beta)</div>
+            <div class="chip">Save favorites</div>
+            <div class="chip">Dark mode (auto)</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;text-align:center">
+          <h3 style="margin:4px 0">Share the Laughs</h3>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">
+           Madarcod Comment your best joke — if it's good enough, I'll Fuck it to the site.
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © Ahsan Habib fucking Website • Built with Ahsan Habib • You are responsible for your own jokes, you chaotic legend.Rview me in my g-mail = habibahmed2000u@gmail.com
+    </footer>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    // Adult jokes with medium swearing
+    const jokes = [
+      "Mr.Ahsan Habib is the inventor of this website.Fuck you all guys,All madarcod ",
+      "My life is basically a collection of 'WTF was that?' moments on repeat.",
+      "I’m not saying you're dumb, but if there was a competition, you'd be in the finals for sure.",
+      "Fuck you all madercod ,.. -> Ahsan Habib.",
+      "If laziness was an Olympic sport, I wouldn't go… because I'd be too damn lazy.",
+      "I don’t need anger management, I need people to stop acting like idiots.",
+      "If I ever go missing, follow my last Google search. It’s probably 'how to disappear without telling these assholes'.",
+      "I’m not anti-social, I’m just allergic to stupidity.",
+      "My brain: ‘Don't say it.’ Me: *says it.* My life: ‘Well, shit.’",
+      "I'm not rude. I'm honest. There's a difference, asshole."
+    ];
+
+    const jokeEl = document.getElementById('joke');
+    const newJokeBtn = document.getElementById('newJoke');
+    const copyBtn = document.getElementById('copyJoke');
+    const shareBtn = document.getElementById('shareJoke');
+
+    function pick(){
+      const i = Math.floor(Math.random()*jokes.length);
+      return {i, text: jokes[i]};
+    }
+
+    function showJ(j){
+      jokeEl.textContent = j.text;
+      confettiBurst();
+      history.replaceState(null, '', '#joke=' + j.i);
+    }
+
+    newJokeBtn.addEventListener('click', ()=> showJ(pick()));
+
+    copyBtn.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(jokeEl.textContent);
+        copyBtn.textContent = 'Copied ✔';
+        setTimeout(()=> copyBtn.textContent = 'Copy',1200);
+      }catch(e){
+        copyBtn.textContent = 'Failed';
+        setTimeout(()=> copyBtn.textContent = 'Copy',1200);
+      }
+    });
+
+    shareBtn.addEventListener('click', ()=>{
+      const url = location.origin + location.pathname + location.hash;
+      navigator.clipboard.writeText(url).then(()=>{
+        shareBtn.textContent = 'URL Copied';
+        setTimeout(()=> shareBtn.textContent = 'Share (URL)',1200);
+      });
+    });
+
+    window.addEventListener('load', ()=>{
+      const h = location.hash;
+      if(h && h.startsWith('#joke=')){
+        const idx = parseInt(h.split('=')[1]);
+        if(!isNaN(idx) && idx >=0 && idx < jokes.length) showJ({i:idx,text:jokes[idx]});
+        else showJ(pick());
+      }else{
+        showJ(pick());
+      }
+    });
+
+    function confettiBurst(){
+      const box = document.getElementById('confetti');
+      box.innerHTML = '';
+      for(let i=0;i<18;i++){
+        const s = document.createElement('span');
+        s.style.left = (5 + Math.random()*90) + '%';
+        s.style.background = ['#ff7ab6','#7afcff','#ffd36b','#8bff9e'][Math.floor(Math.random()*4)];
+        s.style.transform = 'translateY(-20px) rotate(' + (Math.random()*360) + 'deg)';
+        s.style.animationDelay = (i*30)+'ms';
+        box.appendChild(s);
+      }
+      setTimeout(()=> box.innerHTML='',1500);
+    }
+  </script>
+</body>
+</html>
